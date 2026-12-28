@@ -42,6 +42,34 @@ class QuizValidationTests(unittest.TestCase):
 
         self.assertFalse(quiz.is_valid())
 
+    def test_from_dict_supports_saved_quizzes_without_category(self):
+        quiz = Quiz.from_dict(
+            {
+                "question": "What is Python?",
+                "choices": ["Language", "Editor", "Database", "Browser"],
+                "answer": 1,
+            }
+        )
+
+        self.assertEqual(quiz.category, "General")
+        self.assertTrue(quiz.is_valid())
+
+    def test_serialization_round_trip_preserves_category(self):
+        original = Quiz(
+            "What is Python?",
+            ["Language", "Editor", "Database", "Browser"],
+            1,
+            "Programming",
+        )
+
+        restored = Quiz.from_dict(original.to_dict())
+
+        self.assertEqual(restored.to_dict(), original.to_dict())
+
+    def test_from_dict_rejects_non_object_entry(self):
+        with self.assertRaises(ValueError):
+            Quiz.from_dict(["not", "an", "object"])
+
 
 if __name__ == "__main__":
     unittest.main()
