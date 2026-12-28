@@ -50,6 +50,55 @@ class QuizGameStateLoadingTests(unittest.TestCase):
         self.assertEqual(len(saved_state["quizzes"]), 6)
 
 
+class QuizGameQuizCreationTests(unittest.TestCase):
+    def test_add_quiz_persists_valid_quiz(self):
+        with tempfile.TemporaryDirectory() as directory:
+            state_file = Path(directory) / "state.json"
+            with patch.object(QuizGame, "STATE_FILE", state_file):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    game = QuizGame()
+                    with patch(
+                        "builtins.input",
+                        side_effect=[
+                            "What is Python?",
+                            "Programming",
+                            "Language",
+                            "Editor",
+                            "Database",
+                            "Browser",
+                            "1",
+                        ],
+                    ):
+                        game.add_quiz()
+
+            saved_state = json.loads(state_file.read_text(encoding="utf-8"))
+
+        self.assertEqual(len(game.quizzes), 7)
+        self.assertEqual(game.quizzes[-1].question, "What is Python?")
+        self.assertEqual(saved_state["quizzes"][-1]["category"], "Programming")
+
+    def test_add_quiz_rolls_back_when_save_fails(self):
+        game = QuizGame.__new__(QuizGame)
+        game.quizzes = QuizGame.default_quizzes()
+        original_count = len(game.quizzes)
+        inputs = [
+            "What is Python?",
+            "Programming",
+            "Language",
+            "Editor",
+            "Database",
+            "Browser",
+            "1",
+        ]
+
+        with patch.object(game, "save_state", return_value=False):
+            with patch("builtins.input", side_effect=inputs):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    game.add_quiz()
+
+        self.assertEqual(len(game.quizzes), original_count)
+
+
 class QuizGameInputTests(unittest.TestCase):
     def test_read_number_retries_empty_non_numeric_and_out_of_range_input(self):
         output = io.StringIO()
