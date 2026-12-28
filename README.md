@@ -132,6 +132,15 @@ Confirm the README change arrived in the original folder. This demonstrates clon
 - [ ] Temporarily replace `state.json` contents with `{`; restart; defaults are restored.
 - [ ] Press Ctrl+C at a prompt; application exits safely.
 
+## Automated tests
+Run the automated unit tests from the project root:
+```bash
+python -m unittest discover -v
+```
+
+The tests cover quiz validation and serialization, numeric input validation,
+legacy and invalid state loading, and quiz creation with save/rollback behavior.
+
 ## Submission items
 Capture your own screenshots in `docs/screenshots/`:
 - VS Code, Python version, and Git configuration
