@@ -1,0 +1,65 @@
+{
+    "quizzes": [
+        {
+            "question": "Which keyword defines a function in Python?",
+            "choices": [
+                "func",
+                "def",
+                "function",
+                "method"
+            ],
+            "answer": 2
+        },
+        {
+            "question": "Which data type stores an ordered, changeable collection?",
+            "choices": [
+                "tuple",
+                "set",
+                "list",
+                "bool"
+            ],
+            "answer": 3
+        },
+        {
+            "question": "What does JSON commonly store?",
+            "choices": [
+                "Structured data",
+                "Video files",
+                "CPU instructions",
+                "Network cables"
+            ],
+            "answer": 1
+        },
+        {
+            "question": "Which Git command creates a local repository?",
+            "choices": [
+                "git push",
+                "git clone",
+                "git init",
+                "git pull"
+            ],
+            "answer": 3
+        },
+        {
+            "question": "Which Python block handles an exception?",
+            "choices": [
+                "if / else",
+                "try / except",
+                "for / while",
+                "class / self"
+            ],
+            "answer": 2
+        },
+        {
+            "question": "What is the usual purpose of __init__ in a class?",
+            "choices": [
+                "Delete an object",
+                "Initialize object attributes",
+                "Print a list",
+                "Import a module"
+            ],
+            "answer": 2
+        }
+    ],
+    "best_score": null
+}
