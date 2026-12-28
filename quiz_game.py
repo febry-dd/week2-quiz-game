@@ -141,12 +141,47 @@ class QuizGame:
             self.save_state()
 
     def add_quiz(self) -> None:
-        print("\n--- Add a New Quiz ---")
-        while True:
-            question = input("Question: ").strip()
-            if question:
-                break
+        print("\n=== Add New Quiz ===")
+
+        question = input("Enter question: ").strip()
+
+        if not question:
             print("Question cannot be empty.")
+            return
+
+        # Check duplicate question
+        normalized_question = question.casefold()
+
+        for quiz in self.quizzes:
+            if quiz.question.casefold() == normalized_question:
+                print("This question already exists!")
+                return
+
+        choices = []
+
+        for i in range(4):
+            choice = input(f"Choice {i + 1}: ").strip()
+
+            if not choice:
+                print("Choice cannot be empty.")
+                return
+
+            choices.append(choice)
+
+        answer = self.read_number(
+            "Correct answer (1-4): ",
+            1,
+            4
+        )
+
+        new_quiz = Quiz(question, choices, answer)
+
+        if new_quiz.is_valid():
+            self.quizzes.append(new_quiz)
+            self.save_state()
+            print("Quiz successfully added!")
+        else:
+            print("Invalid quiz data.")
 
         choices = []
         for index in range(1, 5):
